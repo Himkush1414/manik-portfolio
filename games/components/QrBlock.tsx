@@ -19,7 +19,7 @@ export function QrBlock({ game }: { game: ExternalGame }) {
         <Qr value={game.playUrl} label={`QR code: ${game.playUrlLabel}`} />
         <figcaption>
           <span className="gm-qr__title">Scan to play on your phone</span>
-          <a className="gm-qr__url" href={game.playUrl} target="_blank" rel="noopener noreferrer">
+          <a className="gm-qr__url" href={game.playUrl} data-project={game.title} target="_blank" rel="noopener noreferrer">
             {game.playUrlLabel}
           </a>
         </figcaption>

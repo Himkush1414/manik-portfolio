@@ -57,7 +57,7 @@ export function Footer() {
           <a className="ctv2-foot__email" href={`mailto:${C.email}`}>
             {C.email}
           </a>
-          <button type="button" className={`ctv2-copy${copied ? ' is-done' : ''}`} onClick={onCopy} aria-label="Copy email address">
+          <button type="button" className={`ctv2-copy${copied ? ' is-done' : ''}`} onClick={onCopy} data-contact-method="copy_email" aria-label="Copy email address">
             {copied ? (
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -75,10 +75,10 @@ export function Footer() {
           </span>
         </div>
         <div className="ctv2-foot__actions">
-          <a className="ctv2-btn" href={C.booking}>
+          <a className="ctv2-btn" href={C.booking} data-contact-method="book_call">
             Book a call <ArrowUpRight className="ctv2-btn__arrow" />
           </a>
-          <button type="button" className="ctv2-btn ctv2-btn--ghost" onClick={() => openDialog(dialogRef.current)}>
+          <button type="button" className="ctv2-btn ctv2-btn--ghost" data-contact-method="project_form" onClick={() => openDialog(dialogRef.current)}>
             Start a project
           </button>
         </div>
@@ -134,7 +134,7 @@ export function Footer() {
 
       <div className="ctv2-foot__legal">
         <p>
-          &copy; {yearNow()} {C.name}
+          &copy; {yearNow()} {C.name} &middot; This site uses Google Analytics
         </p>
         <div className="ctv2-foot__legal-links">
           <a href="#privacy">Privacy</a>

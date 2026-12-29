@@ -14,7 +14,7 @@ export function ArrowUpRight({ className }: { className?: string }) {
 // backdrop filter, so it stays legible over the white section too.
 export const BookCard = forwardRef<HTMLAnchorElement>(function BookCard(_props, ref) {
   return (
-    <a ref={ref} className="ctv2-card" href={C.booking}>
+    <a ref={ref} className="ctv2-card" href={C.booking} data-contact-method="book_call">
       <span className="ctv2-card__logo" aria-hidden="true">
         {C.initials}
       </span>

@@ -165,7 +165,7 @@ function WebsitePanel({ currency, hasINR, choose }: { currency: Currency; hasINR
         ))}
       </ul>
       <p className="ctv2-panel__note">{COPY.pricingNote}</p>
-      <a className="ctv2-textlink" href={C.booking}>
+      <a className="ctv2-textlink" href={C.booking} data-contact-method="book_call">
         Book a call <ArrowUpRight className="ctv2-textlink__arrow" />
       </a>
     </>
@@ -196,7 +196,7 @@ function AppsPanel({ currency }: { currency: Currency }) {
           </li>
         ))}
       </ul>
-      <a className="ctv2-btn" href={C.booking}>
+      <a className="ctv2-btn" href={C.booking} data-contact-method="book_call">
         Book a call for a quote <ArrowUpRight className="ctv2-btn__arrow" />
       </a>
     </>

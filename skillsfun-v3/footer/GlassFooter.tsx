@@ -241,7 +241,9 @@ export const GlassFooter = forwardRef<GlassFooterHandle, { onFrame?: (info: { li
 
       {/* under the horizon */}
       <div className="hf-bottom absolute inset-x-0 bottom-0 z-10 flex h-[12%] items-center justify-between px-5 md:px-10">
-        <p className="hf-copy">&copy; 2026 | Manik Rana</p>
+        <p className="hf-copy">
+          &copy; 2026 | Manik Rana<span className="hf-note"><span className="hf-note__sep"> &middot; </span>This site uses Google Analytics</span>
+        </p>
         <div className="hf-legal">
           <a href="#privacy">
             <span className="u-line">Privacy Policy</span>

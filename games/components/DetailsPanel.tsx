@@ -36,7 +36,7 @@ export function DetailsPanel({ game, onPlay, playRef, secondary }: { game: Game;
       <div className="gm-playwrap">
         {external ? (
           <>
-            <a ref={playRef} className="gm-play" href={game.playUrl} target="_blank" rel="noopener noreferrer" aria-describedby="gm-play-note">
+            <a ref={playRef} className="gm-play" href={game.playUrl} data-project={game.title} target="_blank" rel="noopener noreferrer" aria-describedby="gm-play-note">
               <PlayIcon className="gm-play__icon" />
               <span>Play {game.shortTitle}</span>
               <ExternalIcon className="gm-play__ext" />

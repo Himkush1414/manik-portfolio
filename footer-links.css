@@ -67,3 +67,10 @@
 @media (hover: hover) and (prefers-reduced-motion: reduce) {
   .u-line::after { transition: none; }
 }
+
+/* Skills footer on phones: its one-row strip has no room for the analytics
+   note beside the legal links, so the note sits on its own line under them. */
+@media (max-width: 640px) {
+  #skillsfun-root .hf-note { position: absolute; left: 20px; top: calc(50% + 11px); }
+  #skillsfun-root .hf-note__sep { display: none; }
+}

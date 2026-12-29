@@ -10,6 +10,7 @@ import { QrBlock } from './components/QrBlock';
 import { BackIcon } from './components/icons';
 import { GamePlayer, type ExitReason } from './player/GamePlayer';
 import { EndCard } from './player/EndCard';
+import { track } from '../site-events';
 import { exitFullscreen, fullscreenElement, isTouchDevice, lockLandscape, requestFullscreen, unlockOrientation } from './player/screen';
 
 // The selected game survives a reload / shared link as ?game=<slug> (replaceState: no history entries).
@@ -60,6 +61,7 @@ export function GamesPage() {
       return;
     }
     openRef.current = true;
+    track('project_click', { project_name: g.title, link_type: 'live' });
     wasFullscreen.current = false;
     setEnded(false);
     flushSync(() => setPlaying(g));

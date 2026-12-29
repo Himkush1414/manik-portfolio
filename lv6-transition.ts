@@ -23,6 +23,7 @@
 import { setScrollLock } from './scroll-lock';
 import { buildStripProfile, playStripCoverReveal } from './strip-transition';
 import { LEAVE_COLOR, type ViewId } from './view-colors';
+import { setViewTitle, track, trackView } from './site-events';
 
 const desktopProfile = buildStripProfile(document.getElementById('lv6-transition'), '.lv6-transition__col');
 const mobileProfile = buildStripProfile(document.getElementById('lv6-transition-mobile'), '.lv6-transition-mobile__bar');
@@ -82,6 +83,7 @@ function showOnly(view: ViewId) {
   frameWrap?.setAttribute('aria-hidden', String(view !== 'about'));
   skillsRoot?.classList.toggle('is-active', view === 'skills');
   legalRoot?.classList.toggle('is-active', view === 'legal');
+  setViewTitle(view);
   window.scrollTo(0, 0);
 
   // Bug fix (see chat reply — "ghost nav on return to Home"): #home-root's
@@ -110,9 +112,11 @@ function showOnly(view: ViewId) {
 async function playTransition(leaving: ViewId, arriving: ViewId) {
   if (playing) return;
   const profile = mobileMQ.matches ? mobileProfile ?? desktopProfile : desktopProfile ?? mobileProfile;
+  if (arriving === 'contact') track('contact_click', { method: 'contact_page' });
   if (!profile) {
     showOnly(arriving);
     current = arriving;
+    trackView(arriving);
     return;
   }
   playing = true;
@@ -123,6 +127,7 @@ async function playTransition(leaving: ViewId, arriving: ViewId) {
     onCovered: () => {
       showOnly(arriving);
       current = arriving;
+      trackView(arriving);
     },
   });
 

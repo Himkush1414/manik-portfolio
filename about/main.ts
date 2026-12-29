@@ -23,6 +23,7 @@
 // /lab/lv5/main.ts, the only other vanilla-script (no-import) file in the
 // project.
 import { slowScroll } from '../scroll-speed';
+import '../site-events';
 
 export {};
 

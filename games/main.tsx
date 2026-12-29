@@ -6,5 +6,6 @@ import { createRoot } from 'react-dom/client';
 import '../contact-v2/contact.css';
 import './games.css';
 import { GamesPage } from './GamesPage';
+import '../site-events';
 
 createRoot(document.getElementById('games-root')!).render(<GamesPage />);
